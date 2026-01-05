@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><title>Login</title></head>
+<body>
+  <h1>HealthCare Login</h1>
+
+  <% if (error) { %>
+    <p style="color:red;"><%= error %></p>
+  <% } %>
+
+  <form method="post" action="/login">
+    <label>Username</label><br/>
+    <input name="username" /><br/><br/>
+
+    <label>Password</label><br/>
+    <input name="password" type="password" /><br/><br/>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p>Try:</p>
+  <ul>
+    <li>admin1 / Admin@123!</li>
+    <li>doc1 / Doc@123!</li>
+    <li>patient1 / Patient@123!</li>
+  </ul>
+</body>
+</html>

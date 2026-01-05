@@ -1,0 +1,37 @@
+<!doctype html>
+<html><body>
+  <h2>Doctor Dashboard</h2>
+  <p>
+    Logged in as <b><%= user.Username %></b> (<%= user.RoleName %>)
+    | <a href="/logout">Logout</a>
+  </p>
+
+  <% if (error) { %><p style="color:red;"><%= error %></p><% } %>
+
+  <h3>Add Prescription</h3>
+  <form method="post" action="/doctor/add-prescription">
+    <label>Patient</label><br/>
+    <select name="patientUserId">
+      <% patients.forEach(p => { %>
+        <option value="<%= p.UserId %>">
+          <%= p.UserId %> - <%= p.Username %> (<%= p.Email %>)
+        </option>
+      <% }) %>
+    </select>
+    <br/><br/>
+
+    <label>Medication</label><br/>
+    <input name="medication" required /><br/><br/>
+
+    <label>Dosage</label><br/>
+    <input name="dosage" /><br/><br/>
+
+    <label>Instructions</label><br/>
+    <input name="instructions" /><br/><br/>
+
+    <button type="submit">Add</button>
+  </form>
+
+  <h3>Your Recent Prescriptions</h3>
+  <pre><%= JSON.stringify(prescriptions, null, 2) %></pre>
+</body></html>

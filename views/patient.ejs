@@ -1,0 +1,12 @@
+<!doctype html>
+<html><body>
+  <h2>Patient Dashboard</h2>
+  <p>
+    Logged in as <b><%= user.Username %></b> (<%= user.RoleName %>)
+    | <a href="/logout">Logout</a>
+  </p>
+
+  <h3>Your Prescriptions</h3>
+  <pre><%= JSON.stringify(prescriptions, null, 2) %></pre>
+</body></html>
+
